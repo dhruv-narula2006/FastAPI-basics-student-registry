@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registry</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <p class="label">Connection</p>
+    <label class="label">API base URL <input id="base-url" value="http://127.0.0.1:8000"></label>
+    <div id="status" class="status">Connecting…</div>
+    <button class="btn" id="refresh">↻ Refresh</button>
+
+    <p class="label">Quick find</p>
+    <form id="find-form">
+      <input id="find-id" placeholder="S001" aria-label="Student ID">
+      <button class="btn">Open profile</button>
+    </form>
+    <details>
+      <summary>Endpoints used</summary>
+      <code>GET /stud<br>GET /stud/{id}<br>GET /filter<br>GET /sort<br>GET /paginate<br>POST /create<br>PUT /update/{id}<br>DELETE /delete/{id}</code>
+    </details>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1>Student <i>Registry</i></h1>
+        <p class="muted">A front desk for your FastAPI student records.</p>
+      </div>
+      <button class="btn light" id="new-btn">＋ New student</button>
+    </header>
+
+    <div class="cards" id="cards"></div>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="roster" class="on">Roster</button>
+      <button data-tab="insights">Insights</button>
+      <button data-tab="activity">Activity</button>
+    </nav>
+
+    <section id="tab-roster">
+      <div class="line">
+        <input id="search" type="search" placeholder="🔍 Search by name, email or ID…" aria-label="Search">
+        <select id="limit" aria-label="Records per page">
+          <option value="5">5 per page</option><option value="10" selected>10 per page</option>
+          <option value="20">20 per page</option><option value="50">50 per page</option>
+        </select>
+      </div>
+      <div class="chips" id="course-chips"></div>
+      <div class="controls">
+        <div><p class="label">Sort by</p>
+          <div class="chips" id="sort-chips">
+            <button class="chip" data-sort="marks">Marks</button>
+            <button class="chip" data-sort="name">Name</button>
+            <button class="chip" data-sort="age">Age</button>
+          </div>
+        </div>
+        <div><p class="label">Order</p>
+          <div class="chips" id="order-chips">
+            <button class="chip on" data-order="asc">↑ Asc</button>
+            <button class="chip" data-order="desc">↓ Desc</button>
+          </div>
+        </div>
+        <div class="range"><p class="label">Marks range: <span id="range-text">0 – 100</span></p>
+          <input type="range" id="min" min="0" max="100" value="0" aria-label="Minimum marks">
+          <input type="range" id="max" min="0" max="100" value="100" aria-label="Maximum marks">
+        </div>
+      </div>
+      <div class="endpoint" id="endpoint"></div>
+
+      <div class="split">
+        <div>
+          <div class="table-box" id="table"></div>
+          <p class="muted">Click a row to open the student's profile.</p>
+          <div class="pager">
+            <button class="btn" id="prev">← Prev</button>
+            <span class="muted" id="page-info"></span>
+            <button class="btn" id="next">Next →</button>
+          </div>
+        </div>
+        <div id="profile"></div>
+      </div>
+    </section>
+
+    <section id="tab-insights" hidden></section>
+    <section id="tab-activity" hidden></section>
+  </main>
+
+  <dialog id="student-dialog">
+    <form id="student-form" novalidate>
+      <h2 id="form-title"></h2>
+      <label>Student ID <input name="id"></label>
+      <label>Name <input name="name" maxlength="50"></label>
+      <div class="line">
+        <label>Age <input name="age" type="number"></label>
+        <label>Marks <input name="marks" type="number"></label>
+      </div>
+      <label>Course <input name="course" maxlength="50"></label>
+      <label>Email <input name="email" type="email"></label>
+      <p class="error" id="form-error" role="alert"></p>
+      <div class="line end">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button class="btn light">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog">
+    <h2>Delete student?</h2>
+    <p id="delete-text"></p>
+    <div class="line end">
+      <button class="btn" data-close>Cancel</button>
+      <button class="btn danger" id="confirm-delete">Delete</button>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
