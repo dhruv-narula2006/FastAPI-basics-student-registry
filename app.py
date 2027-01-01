@@ -10,7 +10,14 @@ from urllib.parse import quote
 import requests
 import streamlit as st
 
-GRADES = {"A+": "#8fd3bf", "A": "#5fa892", "B": "#c5cc8a", "C": "#e3a45f", "F": "#ee7b72"}
+GRADES = {
+    "A+": "#8fd3bf",
+    "A": "#5fa892",
+    "B+": "#a8bd87",
+    "B": "#c5cc8a",
+    "C": "#e3a45f",
+    "F": "#ee7b72",
+}
 
 st.set_page_config(page_title="Student Registry", page_icon="🎓", layout="wide")
 st.html("""<style>
